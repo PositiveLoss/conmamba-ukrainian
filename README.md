@@ -132,6 +132,10 @@ to about a minute of audio; cut longer recordings.
 This repository was split from [PositiveLoss/attentive-mamba](https://github.com/PositiveLoss/attentive-mamba),
 which implements the Attentive Mamba block and compares it with Mamba2 on LibriSpeech.
 
+## Acknowledgements
+
+The models were trained on a server provided by Dmytro Chaplynskyi.
+
 ## License
 
 MIT, see [LICENSE](LICENSE), except:
