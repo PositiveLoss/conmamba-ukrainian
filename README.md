@@ -134,7 +134,7 @@ which implements the Attentive Mamba block and compares it with Mamba2 on LibriS
 
 ## Acknowledgements
 
-The models were trained on a server provided by Dmytro Chaplynskyi.
+The models were trained on a server provided by Dmytro Chaplynskyi ([lang-uk](https://lang.org.ua/en/)).
 
 ## License
 
