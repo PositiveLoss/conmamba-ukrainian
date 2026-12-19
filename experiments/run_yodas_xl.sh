@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ConMamba (Attentive Mamba mixer, 6 x 768, 107.5M) with language tags on yodas-tinyasr 50h + 650h + 820h (~1360 h,
+# ConMamba (Attentive Mamba mixer, 6 x 768, 107.5M) with language tags on yodas-tinyasr 50h + 650h + 820h (1313 h after dedup and length filter,
 # uk/ru/en), both GPUs (DDP). Waits for experiments/prepare_yodas.py to finish both downloads, merges the manifests,
 # then runs the two-stage recipe of experiments/run_yodas.sh: 2000 steps on Ukrainian with a throwaway 256-piece BPE,
 # then the full mixture from that encoder. Safe to re-run: finished stages are skipped.

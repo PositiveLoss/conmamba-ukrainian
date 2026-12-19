@@ -1,5 +1,5 @@
 # Conformer blocks with a bidirectional Attentive Mamba mixer (w=4), 107.5M parameters (6 x 768, lr 4e-4: 8 x 640 and
-# lr 1e-3 stay on the CTC plateau, runs/yodas_debug/m*), on speech-uk/yodas-tinyasr-{50h,650h,820h} (~1360 h)
+# lr 1e-3 stay on the CTC plateau, runs/yodas_debug/m*), on speech-uk/yodas-tinyasr-{50h,650h,820h} (1313 h after dedup and length filter)
 # (uk, ru, en). Tokenizer: w2v-bert-v6's SentencePiece model (1801 pieces, cased, punctuated) plus one language tag
 # per language at the start of each transcript; 10% of clips start a synthetic mixed-language piece.
 model:
