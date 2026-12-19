@@ -7,6 +7,12 @@ convolution, after Chien et al., *Attentive Mamba: Channel-wise Local Attention 
 Russian and English, and emits a **language tag** at the start of every language run, so it also marks
 code-switching.
 
+**Architecture name: Attentive ConMamba.** The layer is ConMamba (Jiang et al., [*Speech Slytherin: Examining the
+Performance and Efficiency of Mamba for Speech Separation, Recognition, and Synthesis*](https://doi.org/10.1109/ICASSP49660.2025.10889391),
+ICASSP 2025: a Conformer block with a Mamba mixer in place of self-attention) with the Attentive Mamba mixer of
+Chien et al. ([*Attentive Mamba: Channel-wise Local Attention for Speech Recognition*](https://doi.org/10.21437/Interspeech.2026-1708),
+Interspeech 2026), one mixer shared by both directions.
+
 **Model:** [Yehor/conmamba-uk](https://huggingface.co/Yehor/conmamba-uk) (PyTorch weights, ONNX fp32 and int8,
 a transcription script).
 
