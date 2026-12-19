@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conmamba-ukrainian"
+version = "0.1.0"
+description = "ConMamba (Conformer blocks with a bidirectional Attentive Mamba mixer) CTC speech recognition for Ukrainian, Russian and English"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "einops>=0.7",
+    "numpy",
+    "pyyaml",
+    "sentencepiece",
+    "soundfile",
+    "tensorboard",
+    "torch>=2.4",
+    "torchaudio>=2.4",
+]
+
+[project.optional-dependencies]
+mamba = ["mamba-ssm>=2.2.2", "causal-conv1d>=1.4.0"]
+data = ["pyarrow", "huggingface_hub"]
+lm = ["flashctc==0.7.1", "camel-kenlm"]
+onnx = ["onnx", "onnxruntime", "onnxscript"]
+test = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "ruff==0.17.7", "pyright==1.1.414"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "C4", "SIM", "RUF", "NPY"]
+# C408: dict(a=1) is used on purpose for keyword-style records and overrides.
+ignore = ["C408"]
+
+[tool.pyright]
+include = ["src", "tests", "experiments", "scripts"]
+extraPaths = ["tests"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.10"
+typeCheckingMode = "standard"

@@ -1,0 +1,84 @@
+model:
+  architecture: conformer
+  d_model: 448
+  n_layers: 6
+  d_state: 64
+  expand: 2
+  attention_window: 4
+  dropout: 0.1
+  bidirectional: true
+  d_conv: null
+  headdim: 64
+  post_activation: silu
+  bidirectional_mode: shared
+  bidirectional_merge: add
+  ffn_mult: 4
+  norm: layernorm
+  implementation: optimized
+  grad_checkpoint: false
+  inter_ctc_weight: 0.0
+  inter_ctc_layer: null
+  n_heads: 4
+  conv_kernel: 31
+  conformer_mixer: attentive_mamba
+  conv_norm: layernorm
+  positions: absolute
+audio:
+  sample_rate: 16000
+  feature_type: log_mel
+  n_mels: 80
+  win_ms: 25.0
+  hop_ms: 10.0
+  n_fft: 512
+  normalize: utterance
+  subsampling: conv2d_4x
+  subsampling_channels: null
+  freq_masks: 2
+  freq_width: 27
+  time_masks: 10
+  time_ratio: 0.05
+data:
+  root: data/yodas-tinyasr-50h
+  train:
+  - train
+  valid:
+  - fleurs-dev
+  - dev
+  tokenizer: pretrained
+  tokenizer_model: data/w2v-bert-v6/tokenizer.model
+  languages:
+  - uk
+  - ru
+  - en
+  vocab_size: 256
+  min_seconds: 0.5
+  max_seconds: 30.0
+  max_train_utts: null
+  max_valid_utts: null
+  concat_prob: 0.0
+  concat_max_seconds: 120.0
+  codeswitch_prob: 0.1
+  codeswitch_max_seconds: 30.0
+  valid_codeswitch: dev
+  num_workers: 8
+train:
+  seed: 0
+  epochs: 80
+  batch_seconds: 600
+  grad_accum: 1
+  lr: 0.001
+  warmup_steps: 2000
+  min_lr_ratio: 0.01
+  weight_decay: 0.01
+  betas:
+  - 0.9
+  - 0.98
+  clip_norm: 1.0
+  precision: bf16
+  log_every: 50
+  save_every: 1000
+  valid_every_epochs: 4
+  init_from: runs/yodas_conmamba/tags_uk/last.pt
+  sorted_epochs: 0
+  max_steps: null
+  select_metric: fleurs-dev/uk/wer

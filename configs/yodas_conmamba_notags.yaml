@@ -1,0 +1,41 @@
+# Conformer blocks with a bidirectional Attentive Mamba mixer (w=4), 37M parameters (6 x 448: 12 x 320 never left
+# the CTC plateau, see experiments/run_yodas.sh), on speech-uk/yodas-tinyasr-50h
+# (uk, ru, en). Tokenizer: w2v-bert-v6's SentencePiece model (1801 pieces, cased, punctuated);
+# no language tags and no mixing: the control for the tagged model (configs/yodas_conmamba_tags.yaml).
+model:
+  architecture: conformer
+  conformer_mixer: attentive_mamba
+  d_model: 448
+  n_layers: 6
+  ffn_mult: 4
+  conv_kernel: 31
+  conv_norm: layernorm
+  d_state: 64
+  expand: 2
+  attention_window: 4
+  norm: layernorm
+  dropout: 0.1
+audio:
+  feature_type: log_mel
+  n_mels: 80
+  subsampling: conv2d_4x
+data:
+  root: data/yodas-tinyasr-50h
+  train: [train]
+  valid: [fleurs-dev, dev]
+  valid_codeswitch: dev
+  tokenizer: pretrained
+  tokenizer_model: data/w2v-bert-v6/tokenizer.model
+  min_seconds: 0.5
+  max_seconds: 30.0
+  codeswitch_prob: 0.0
+  codeswitch_max_seconds: 30.0
+  num_workers: 8
+train:
+  epochs: 80
+  batch_seconds: 600
+  lr: 1.0e-3
+  warmup_steps: 2000
+  valid_every_epochs: 4
+  save_every: 1000
+  select_metric: fleurs-dev/uk/wer

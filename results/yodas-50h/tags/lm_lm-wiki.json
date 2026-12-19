@@ -1,0 +1,151 @@
+{
+ "run": "tags",
+ "lm": "lm-wiki",
+ "beam": 64,
+ "step": 33688,
+ "greedy": {
+  "fleurs-dev": {
+   "wer": 44.33,
+   "en/wer": 50.89,
+   "ru/wer": 42.38,
+   "uk/wer": 37.25
+  },
+  "fleurs-test": {
+   "wer": 43.03,
+   "en/wer": 49.29,
+   "ru/wer": 43.75,
+   "uk/wer": 35.93
+  }
+ },
+ "trials": [
+  {
+   "alpha": 0.4,
+   "beta": 0.5,
+   "seconds": 9.6,
+   "wer": 28.98,
+   "en/wer": 36.86,
+   "ru/wer": 24.97,
+   "uk/wer": 22.33
+  },
+  {
+   "alpha": 0.4,
+   "beta": 1.0,
+   "seconds": 9.5,
+   "wer": 29.15,
+   "en/wer": 37.29,
+   "ru/wer": 25.06,
+   "uk/wer": 22.25
+  },
+  {
+   "alpha": 0.4,
+   "beta": 1.5,
+   "seconds": 9.5,
+   "wer": 29.75,
+   "en/wer": 38.08,
+   "ru/wer": 25.35,
+   "uk/wer": 22.9
+  },
+  {
+   "alpha": 0.5,
+   "beta": 0.5,
+   "seconds": 8.3,
+   "wer": 28.61,
+   "en/wer": 36.37,
+   "ru/wer": 24.52,
+   "uk/wer": 22.21
+  },
+  {
+   "alpha": 0.5,
+   "beta": 1.0,
+   "seconds": 8.8,
+   "wer": 28.55,
+   "en/wer": 36.33,
+   "ru/wer": 24.69,
+   "uk/wer": 21.89
+  },
+  {
+   "alpha": 0.5,
+   "beta": 1.5,
+   "seconds": 9.9,
+   "wer": 28.87,
+   "en/wer": 36.69,
+   "ru/wer": 24.97,
+   "uk/wer": 22.2
+  },
+  {
+   "alpha": 0.6,
+   "beta": 0.5,
+   "seconds": 8.9,
+   "wer": 28.85,
+   "en/wer": 36.59,
+   "ru/wer": 25.04,
+   "uk/wer": 22.2
+  },
+  {
+   "alpha": 0.6,
+   "beta": 1.0,
+   "seconds": 8.7,
+   "wer": 28.76,
+   "en/wer": 36.74,
+   "ru/wer": 24.7,
+   "uk/wer": 22.03
+  },
+  {
+   "alpha": 0.6,
+   "beta": 1.5,
+   "seconds": 9.4,
+   "wer": 28.5,
+   "en/wer": 36.48,
+   "ru/wer": 24.43,
+   "uk/wer": 21.79
+  },
+  {
+   "alpha": 0.7,
+   "beta": 0.5,
+   "seconds": 8.1,
+   "wer": 29.37,
+   "en/wer": 36.93,
+   "ru/wer": 25.87,
+   "uk/wer": 22.62
+  },
+  {
+   "alpha": 0.7,
+   "beta": 1.0,
+   "seconds": 8.7,
+   "wer": 28.98,
+   "en/wer": 36.43,
+   "ru/wer": 25.47,
+   "uk/wer": 22.4
+  },
+  {
+   "alpha": 0.7,
+   "beta": 1.5,
+   "seconds": 9.2,
+   "wer": 28.76,
+   "en/wer": 36.43,
+   "ru/wer": 25.12,
+   "uk/wer": 21.99
+  }
+ ],
+ "best": {
+  "alpha": 0.6,
+  "beta": 1.5,
+  "seconds": 9.4,
+  "wer": 28.5,
+  "en/wer": 36.48,
+  "ru/wer": 24.43,
+  "uk/wer": 21.79
+ },
+ "lm_fleurs-dev": {
+  "wer": 28.5,
+  "en/wer": 36.48,
+  "ru/wer": 24.43,
+  "uk/wer": 21.79
+ },
+ "lm_fleurs-test": {
+  "wer": 27.01,
+  "en/wer": 34.36,
+  "ru/wer": 25.66,
+  "uk/wer": 20.99
+ }
+}
