@@ -15,7 +15,9 @@ Interspeech 2026), one mixer shared by both directions.
 
 **Models:** [Yehor/conmamba-uk](https://huggingface.co/Yehor/conmamba-uk) (107M) and
 [Yehor/conmamba-uk-37m](https://huggingface.co/Yehor/conmamba-uk-37m) (37M, 44 MB in int8, 1.8 times faster on a
-CPU): PyTorch weights, ONNX fp32 and int8, a transcription script.
+CPU): PyTorch weights, ONNX fp32 and int8, a transcription script. The 1313 h controls are published the same way:
+[Yehor/conformer-uk](https://huggingface.co/Yehor/conformer-uk) and
+[Yehor/conmamba-mamba2-uk](https://huggingface.co/Yehor/conmamba-mamba2-uk) (plain Mamba2 mixer).
 
 ## Results
 
@@ -67,7 +69,7 @@ of audio per second on two RTX 3090s.
 |---|---:|---|---|---:|---:|---:|
 | **Attentive ConMamba** | 107M | 16.43 / 21.87 / 33.95 | 10.81 / 13.43 / 22.60 | 15.37 | 21.74 | 1586 |
 | Conformer ([Yehor/conformer-uk](https://huggingface.co/Yehor/conformer-uk)) | 103M | 16.52 / 22.00 / 34.02 | 10.45 / 12.72 / 22.72 | 14.70 | 21.89 | 1662 |
-| ConMamba, plain Mamba2 mixer | 107M | 15.71 / 21.08 / 33.64 | 10.69 / 12.84 / 22.91 | 15.09 | 21.36 | 1803 |
+| [ConMamba, plain Mamba2 mixer](https://huggingface.co/Yehor/conmamba-mamba2-uk) | 107M | 15.71 / 21.08 / 33.64 | 10.69 / 12.84 / 22.91 | 15.09 | 21.36 | 1803 |
 | Attentive ConMamba, no tags or switches | 107M | 16.47 / 21.40 / 34.27 | 10.84 / 13.02 / 23.02 | 15.42 | 32.17 | 1604 |
 
 - **At this scale the attention in the mixer no longer pays.** Paired bootstrap on FLEURS test uk (difference,
