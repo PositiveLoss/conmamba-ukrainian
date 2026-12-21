@@ -13,8 +13,9 @@ ICASSP 2025: a Conformer block with a Mamba mixer in place of self-attention) wi
 Chien et al. ([*Attentive Mamba: Channel-wise Local Attention for Speech Recognition*](https://doi.org/10.21437/Interspeech.2026-1708),
 Interspeech 2026), one mixer shared by both directions.
 
-**Model:** [Yehor/conmamba-uk](https://huggingface.co/Yehor/conmamba-uk) (PyTorch weights, ONNX fp32 and int8,
-a transcription script).
+**Models:** [Yehor/conmamba-uk](https://huggingface.co/Yehor/conmamba-uk) (107M) and
+[Yehor/conmamba-uk-37m](https://huggingface.co/Yehor/conmamba-uk-37m) (37M, 44 MB in int8, 1.8 times faster on a
+CPU): PyTorch weights, ONNX fp32 and int8, a transcription script.
 
 ## Results
 
@@ -26,6 +27,8 @@ sharing an 8-word sequence with FLEURS removed), beam 64, alpha and beta chosen 
 | Model | Training data | Params | uk | ru | en | uk + LM | ru + LM | en + LM |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | ConMamba 6 x 448 | yodas-tinyasr-50h (156 h) | 37M | 35.93 | 43.75 | 49.29 | 20.99 | 25.66 | 34.36 |
+| ConMamba 6 x 448 | 50h + 650h + 820h (1313 h) | 37M | 20.61 | 26.88 | 39.34 | 12.43 | 15.28 | 26.41 |
+| the same, ONNX int8 | | | 20.68 | | | 12.29 | | |
 | **ConMamba 6 x 768** | 50h + 650h + 820h (1313 h) | 107M | **16.43** | **21.87** | **33.95** | **10.81** | **13.43** | **22.60** |
 | the same, ONNX int8 | | | 16.85 | | | 10.92 | | |
 
@@ -48,8 +51,10 @@ More of the 107M model (greedy unless noted):
   at the same single-language WER (FLEURS uk 35.93 vs 36.23).
 - **Speed.** One utterance at a time on an RTX 3090: real-time factor 0.0014 (17 ms per FLEURS clip). ONNX on 8 CPU
   threads: 0.041 (fp32), 0.039 (int8).
-- **Data scaling.** 8x the data (and 3x the model) halved the WER. The 107M model levelled off from epoch 14
-  (FLEURS dev uk 17.1-18.0 to epoch 20), so more data, not more epochs, is the next step.
+- **Data scaling.** 8x the data (and 3x the model) halved the WER. The 37M model trained on the 1313 h separates
+  the two: of the 19.5 points (greedy, FLEURS test uk) between 37M on 156 h and 107M on 1313 h, 15.3 come from the
+  data ([14.4, 16.2]) and 4.2 from the size ([3.6, 4.8]). Both 1313 h models level off from about epoch 16, so more
+  data, not more epochs, is the next step.
 
 ### Compared with other encoders
 

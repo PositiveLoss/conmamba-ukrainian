@@ -1,0 +1,43 @@
+{
+  "run": "runs/yodas_xl_conmamba/small",
+  "ckpt": "last.pt",
+  "step": 83460,
+  "opset": 18,
+  "vocab_size": 1804,
+  "blank": 0,
+  "language_tags": {
+    "uk": 1801,
+    "ru": 1802,
+    "en": 1803
+  },
+  "frame_ms": 40,
+  "check": {
+    "split": "fleurs-dev uk",
+    "clips": 300,
+    "audio_seconds": 3126.7,
+    "cpu_threads": 8,
+    "max_abs_logprob_diff_quadratic_vs_recurrent_scan": 1.9073486328125e-05,
+    "torch": {
+      "wer": 21.84,
+      "rtf_cpu": 0.016
+    },
+    "onnx": {
+      "size_mb": 156.7,
+      "wer": 21.84,
+      "greedy_hyps_identical_to_torch": 300,
+      "max_abs_logprob_diff_vs_torch": 0.012733936309814453,
+      "mean_abs_logprob_diff_vs_torch": 6.6971434595567836e-06,
+      "max_abs_logprob_diff_padded_batch": 3.4332275390625e-05,
+      "rtf_cpu": 0.0227
+    },
+    "onnx_int8": {
+      "size_mb": 43.9,
+      "wer": 22.25,
+      "greedy_hyps_identical_to_torch": 115,
+      "max_abs_logprob_diff_vs_torch": 20.497846603393555,
+      "mean_abs_logprob_diff_vs_torch": 0.381430465678374,
+      "max_abs_logprob_diff_padded_batch": 11.22462272644043,
+      "rtf_cpu": 0.0224
+    }
+  }
+}

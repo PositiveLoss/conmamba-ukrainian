@@ -1,0 +1,140 @@
+{
+ "run": "small",
+ "ckpt": "best.pt",
+ "onnx": "runs/yodas_xl_conmamba/small/onnx/model.int8.onnx",
+ "lm": "lm-wiki",
+ "beam": 64,
+ "step": 83460,
+ "greedy": {
+  "fleurs-dev": {
+   "wer": 21.79,
+   "uk/wer": 21.79
+  },
+  "fleurs-test": {
+   "wer": 20.68,
+   "uk/wer": 20.68
+  }
+ },
+ "trials": [
+  {
+   "alpha": 0.2,
+   "beta": -1.0,
+   "seconds": 1.1,
+   "wer": 13.14,
+   "uk/wer": 13.14
+  },
+  {
+   "alpha": 0.2,
+   "beta": 0.0,
+   "seconds": 1.8,
+   "wer": 13.26,
+   "uk/wer": 13.26
+  },
+  {
+   "alpha": 0.2,
+   "beta": 1.0,
+   "seconds": 2.1,
+   "wer": 14.01,
+   "uk/wer": 14.01
+  },
+  {
+   "alpha": 0.3,
+   "beta": -1.0,
+   "seconds": 1.1,
+   "wer": 13.02,
+   "uk/wer": 13.02
+  },
+  {
+   "alpha": 0.3,
+   "beta": 0.0,
+   "seconds": 1.0,
+   "wer": 12.87,
+   "uk/wer": 12.87
+  },
+  {
+   "alpha": 0.3,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 12.94,
+   "uk/wer": 12.94
+  },
+  {
+   "alpha": 0.4,
+   "beta": -1.0,
+   "seconds": 1.1,
+   "wer": 13.96,
+   "uk/wer": 13.96
+  },
+  {
+   "alpha": 0.4,
+   "beta": 0.0,
+   "seconds": 1.1,
+   "wer": 13.21,
+   "uk/wer": 13.21
+  },
+  {
+   "alpha": 0.4,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 12.8,
+   "uk/wer": 12.8
+  },
+  {
+   "alpha": 0.5,
+   "beta": -1.0,
+   "seconds": 1.0,
+   "wer": 14.58,
+   "uk/wer": 14.58
+  },
+  {
+   "alpha": 0.5,
+   "beta": 0.0,
+   "seconds": 1.0,
+   "wer": 13.82,
+   "uk/wer": 13.82
+  },
+  {
+   "alpha": 0.5,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 13.38,
+   "uk/wer": 13.38
+  },
+  {
+   "alpha": 0.6,
+   "beta": -1.0,
+   "seconds": 1.0,
+   "wer": 15.67,
+   "uk/wer": 15.67
+  },
+  {
+   "alpha": 0.6,
+   "beta": 0.0,
+   "seconds": 1.0,
+   "wer": 14.56,
+   "uk/wer": 14.56
+  },
+  {
+   "alpha": 0.6,
+   "beta": 1.0,
+   "seconds": 1.0,
+   "wer": 13.6,
+   "uk/wer": 13.6
+  }
+ ],
+ "best": {
+  "alpha": 0.4,
+  "beta": 1.0,
+  "seconds": 1.1,
+  "wer": 12.8,
+  "uk/wer": 12.8
+ },
+ "lm_fleurs-dev": {
+  "wer": 12.8,
+  "uk/wer": 12.8
+ },
+ "lm_fleurs-test": {
+  "wer": 12.29,
+  "uk/wer": 12.29
+ }
+}
