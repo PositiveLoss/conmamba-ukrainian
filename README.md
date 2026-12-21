@@ -51,6 +51,40 @@ More of the 107M model (greedy unless noted):
 - **Data scaling.** 8x the data (and 3x the model) halved the WER. The 107M model levelled off from epoch 14
   (FLEURS dev uk 17.1-18.0 to epoch 20), so more data, not more epochs, is the next step.
 
+### Compared with other encoders
+
+Trained the same way on the same 1313 h (same tokenizer, tags, two-stage recipe, schedule and 6 x 768 block shape),
+all at their last checkpoint (epoch 20; for the Conformer and the Mamba2 mixer that is also the best one by FLEURS
+dev). FLEURS test WER %, uk / ru / en; YODAS test and spliced pieces (`test-cs`) greedy; training speed in seconds
+of audio per second on two RTX 3090s.
+
+| Encoder | Params | Greedy | + LM | YODAS uk | test-cs | Training speed |
+|---|---:|---|---|---:|---:|---:|
+| **Attentive ConMamba** | 107M | 16.43 / 21.87 / 33.95 | 10.81 / 13.43 / 22.60 | 15.37 | 21.74 | 1586 |
+| Conformer ([Yehor/conformer-uk](https://huggingface.co/Yehor/conformer-uk)) | 103M | 16.52 / 22.00 / 34.02 | 10.45 / 12.72 / 22.72 | 14.70 | 21.89 | 1662 |
+| ConMamba, plain Mamba2 mixer | 107M | 15.71 / 21.08 / 33.64 | 10.69 / 12.84 / 22.91 | 15.09 | 21.36 | 1803 |
+| Attentive ConMamba, no tags or switches | 107M | 16.47 / 21.40 / 34.27 | 10.84 / 13.02 / 23.02 | 15.42 | 32.17 | 1604 |
+
+- **At this scale the attention in the mixer no longer pays.** Paired bootstrap on FLEURS test uk (difference,
+  95% interval): the Conformer is as accurate greedy (+0.09 [-0.45, 0.65]) and the plain Mamba2 mixer is better
+  (-0.72 [-1.25, -0.15]); with the LM all three are within 0.4 points on uk and en.
+- **Tags are what makes code-switching work.** Without them the model is as accurate on single-language speech
+  (FLEURS uk +0.04 [-0.52, 0.58]) but 10.4 points worse on spliced pieces ([9.65, 11.23]).
+- **Long input** (`experiments/long_form_uk.py`: consecutive test clips joined into longer pieces, greedy WER %,
+  Ukrainian, one piece per batch, bf16, 24 GB GPU):
+
+  | Pieces of at least | FLEURS: Attentive | FLEURS: Mamba2 mixer | FLEURS: Conformer | YODAS: Attentive | YODAS: Conformer |
+  |---|---:|---:|---:|---:|---:|
+  | single clips | 16.46 | 15.72 | 16.50 | 15.28 | 14.72 |
+  | 120 s | 17.31 | 16.56 | 15.84 | 16.44 | 15.86 |
+  | 240 s (longest 4.3 / 7 min) | 17.62 | 16.57 | 15.89 | 16.74 | 15.65 |
+  | 480 s (longest 14 / 11 min) | 17.57 | 16.95 | out of memory | 16.67 | out of memory |
+  | 960 s (longest 23 / 27 min) | 17.67 | 16.87 | out of memory | 16.67 | out of memory |
+
+  The SSM decodes 23 minutes at once in 12 GB, where the Conformer peaks at 20.8 GB on 7 minutes and runs out of
+  memory beyond. Trained on clips of up to 30 s, both ConMamba models lose about a point on long pieces, while the
+  Conformer does not; for accuracy, cut recordings into pieces of a minute or two.
+
 Records: [`results/`](results) has, per run, the resolved config, the training log (`log.jsonl`: loss and every
 validation), the final evaluation (`eval.json`), the LM search (`lm_lm-wiki*.json`) and the ONNX check
 (`export.json`).
@@ -132,8 +166,8 @@ to about a minute of audio; cut longer recordings.
 | `src/attentive_mamba/attention_baselines.py`, `encoder.py` | Conformer block with the Mamba mixer |
 | `src/attentive_mamba/{frontend,ctc,data,train,evaluate}.py` | recogniser, tags, code-switch mixing, training |
 | `src/attentive_mamba/lm.py` | KenLM beam search (flashctc) |
-| `experiments/` | data preparation, run queues, LM evaluation, ONNX export |
-| `configs/` | the three trained configurations |
+| `experiments/` | data preparation, run queues, LM evaluation, ONNX export, long input |
+| `configs/` | the trained configurations, including the 1313 h controls (Conformer, Mamba2 mixer, no tags, 37M) |
 | `results/` | logs and scores of the published runs |
 
 This repository was split from [PositiveLoss/attentive-mamba](https://github.com/PositiveLoss/attentive-mamba),

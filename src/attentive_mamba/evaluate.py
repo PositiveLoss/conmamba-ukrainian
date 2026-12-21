@@ -47,16 +47,27 @@ def main():
     ap.add_argument("--splits", nargs="+", default=["dev-clean", "dev-other", "test-clean", "test-other"])
     ap.add_argument("--max-utts", type=int, default=None, help="per split; default: all")
     ap.add_argument("--batch-seconds", type=float, default=400)
+    ap.add_argument("--device", default="cuda", help="cpu: fp32 reference kernels, no latency measurement")
+    ap.add_argument("--out", default=None, help="where eval.json and the hypotheses go; default: the run directory")
     a = ap.parse_args()
-    run, device = Path(a.run), torch.device("cuda")
+    run, device = Path(a.run), torch.device(a.device)
+    out = Path(a.out) if a.out else run
+    out.mkdir(parents=True, exist_ok=True)
+    cuda = device.type == "cuda"
     ck = torch.load(run / a.ckpt, map_location="cpu", weights_only=True)
     cfg = Config.from_dict(ck["config"])
     cfg.data.max_valid_utts = a.max_utts
+    if not cuda:
+        cfg.model.implementation = "reference"
     tok = build_tokenizer(cfg, run, None)
     model = CTCModel(cfg, tok.vocab_size)
     model.load_state_dict(ck["model"])
+    if not cuda:
+        for m in model.modules():
+            if hasattr(m, "local_attn"):
+                m.local_attn.backend = "offset"
     model.to(device).eval()
-    amp = AMP[cfg.train.precision]
+    amp = AMP[cfg.train.precision] if cuda else None
     res: dict[str, Any] = dict(
         run=run.name,
         ckpt=a.ckpt,
@@ -74,15 +85,19 @@ def main():
             collate_fn=collate,
             num_workers=8,
         )
-        torch.cuda.reset_peak_memory_stats()
-        r = evaluate(model, dl, ds, tok, amp, device, run / f"hyp_{s}.jsonl")
+        if cuda:
+            torch.cuda.reset_peak_memory_stats()
+        with torch.no_grad():
+            r = evaluate(model, dl, ds, tok, amp, device, out / f"hyp_{s}.jsonl")
         model.eval()
         r.pop("samples")
-        res["splits"][s] = r | dict(utts=len(items), peak_gib=torch.cuda.max_memory_allocated() / 2**30)
-        if s == a.splits[0]:
+        res["splits"][s] = r | dict(utts=len(items))
+        if cuda:
+            res["splits"][s]["peak_gib"] = torch.cuda.max_memory_allocated() / 2**30
+        if cuda and s == a.splits[0]:
             res["single_stream"] = single_stream(model, ds, amp, device)
         print(s, res["splits"][s], flush=True)
-    (run / "eval.json").write_text(json.dumps(res, indent=1))
+    (out / "eval.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res))
 
 

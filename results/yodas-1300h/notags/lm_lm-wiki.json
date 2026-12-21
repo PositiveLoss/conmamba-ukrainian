@@ -1,0 +1,180 @@
+{
+ "run": "notags",
+ "ckpt": "last.pt",
+ "onnx": "None",
+ "lm": "lm-wiki",
+ "beam": 64,
+ "step": 83300,
+ "greedy": {
+  "fleurs-dev": {
+   "wer": 25.32,
+   "en/wer": 34.69,
+   "ru/wer": 20.35,
+   "uk/wer": 17.65
+  },
+  "fleurs-test": {
+   "wer": 24.04,
+   "en/wer": 34.27,
+   "ru/wer": 21.4,
+   "uk/wer": 16.47
+  }
+ },
+ "trials": [
+  {
+   "alpha": 0.2,
+   "beta": -1.0,
+   "seconds": 4.7,
+   "wer": 16.94,
+   "en/wer": 24.5,
+   "ru/wer": 12.43,
+   "uk/wer": 11.31
+  },
+  {
+   "alpha": 0.2,
+   "beta": 0.0,
+   "seconds": 4.5,
+   "wer": 16.84,
+   "en/wer": 24.32,
+   "ru/wer": 12.21,
+   "uk/wer": 11.43
+  },
+  {
+   "alpha": 0.2,
+   "beta": 1.0,
+   "seconds": 4.5,
+   "wer": 17.83,
+   "en/wer": 25.79,
+   "ru/wer": 12.55,
+   "uk/wer": 12.47
+  },
+  {
+   "alpha": 0.3,
+   "beta": -1.0,
+   "seconds": 4.3,
+   "wer": 16.76,
+   "en/wer": 24.0,
+   "ru/wer": 12.48,
+   "uk/wer": 11.33
+  },
+  {
+   "alpha": 0.3,
+   "beta": 0.0,
+   "seconds": 4.4,
+   "wer": 16.36,
+   "en/wer": 23.49,
+   "ru/wer": 11.94,
+   "uk/wer": 11.23
+  },
+  {
+   "alpha": 0.3,
+   "beta": 1.0,
+   "seconds": 4.4,
+   "wer": 16.65,
+   "en/wer": 24.05,
+   "ru/wer": 12.0,
+   "uk/wer": 11.4
+  },
+  {
+   "alpha": 0.4,
+   "beta": -1.0,
+   "seconds": 5.1,
+   "wer": 16.99,
+   "en/wer": 23.87,
+   "ru/wer": 13.09,
+   "uk/wer": 11.64
+  },
+  {
+   "alpha": 0.4,
+   "beta": 0.0,
+   "seconds": 5.0,
+   "wer": 16.42,
+   "en/wer": 23.18,
+   "ru/wer": 12.37,
+   "uk/wer": 11.41
+  },
+  {
+   "alpha": 0.4,
+   "beta": 1.0,
+   "seconds": 4.4,
+   "wer": 16.28,
+   "en/wer": 23.15,
+   "ru/wer": 12.08,
+   "uk/wer": 11.26
+  },
+  {
+   "alpha": 0.5,
+   "beta": -1.0,
+   "seconds": 4.2,
+   "wer": 17.76,
+   "en/wer": 24.66,
+   "ru/wer": 13.67,
+   "uk/wer": 12.58
+  },
+  {
+   "alpha": 0.5,
+   "beta": 0.0,
+   "seconds": 4.3,
+   "wer": 16.76,
+   "en/wer": 23.5,
+   "ru/wer": 12.83,
+   "uk/wer": 11.64
+  },
+  {
+   "alpha": 0.5,
+   "beta": 1.0,
+   "seconds": 4.4,
+   "wer": 16.39,
+   "en/wer": 23.06,
+   "ru/wer": 12.4,
+   "uk/wer": 11.45
+  },
+  {
+   "alpha": 0.6,
+   "beta": -1.0,
+   "seconds": 4.0,
+   "wer": 18.65,
+   "en/wer": 25.39,
+   "ru/wer": 14.94,
+   "uk/wer": 13.29
+  },
+  {
+   "alpha": 0.6,
+   "beta": 0.0,
+   "seconds": 4.2,
+   "wer": 17.55,
+   "en/wer": 24.11,
+   "ru/wer": 13.92,
+   "uk/wer": 12.34
+  },
+  {
+   "alpha": 0.6,
+   "beta": 1.0,
+   "seconds": 4.2,
+   "wer": 16.9,
+   "en/wer": 23.46,
+   "ru/wer": 13.14,
+   "uk/wer": 11.86
+  }
+ ],
+ "best": {
+  "alpha": 0.3,
+  "beta": 0.0,
+  "seconds": 4.4,
+  "wer": 16.36,
+  "en/wer": 23.49,
+  "ru/wer": 11.94,
+  "uk/wer": 11.23
+ },
+ "lm_fleurs-dev": {
+  "wer": 16.36,
+  "en/wer": 23.49,
+  "ru/wer": 11.94,
+  "uk/wer": 11.23
+ },
+ "lm_fleurs-test": {
+  "wer": 15.61,
+  "en/wer": 23.02,
+  "ru/wer": 13.02,
+  "uk/wer": 10.84
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "run": "conformer",
+ "ckpt": "best.pt",
+ "onnx": "runs/yodas_xl_conmamba/conformer/onnx/model.int8.onnx",
+ "lm": "lm-wiki",
+ "beam": 64,
+ "step": 83460,
+ "greedy": {
+  "fleurs-dev": {
+   "wer": 17.16,
+   "uk/wer": 17.16
+  },
+  "fleurs-test": {
+   "wer": 16.41,
+   "uk/wer": 16.41
+  }
+ },
+ "trials": [
+  {
+   "alpha": 0.2,
+   "beta": -1.0,
+   "seconds": 2.2,
+   "wer": 10.9,
+   "uk/wer": 10.9
+  },
+  {
+   "alpha": 0.2,
+   "beta": 0.0,
+   "seconds": 2.0,
+   "wer": 10.83,
+   "uk/wer": 10.83
+  },
+  {
+   "alpha": 0.2,
+   "beta": 0.5,
+   "seconds": 1.1,
+   "wer": 11.16,
+   "uk/wer": 11.16
+  },
+  {
+   "alpha": 0.2,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 11.52,
+   "uk/wer": 11.52
+  },
+  {
+   "alpha": 0.2,
+   "beta": 1.5,
+   "seconds": 1.1,
+   "wer": 11.84,
+   "uk/wer": 11.84
+  },
+  {
+   "alpha": 0.3,
+   "beta": -1.0,
+   "seconds": 1.1,
+   "wer": 10.68,
+   "uk/wer": 10.68
+  },
+  {
+   "alpha": 0.3,
+   "beta": 0.0,
+   "seconds": 1.1,
+   "wer": 10.71,
+   "uk/wer": 10.71
+  },
+  {
+   "alpha": 0.3,
+   "beta": 0.5,
+   "seconds": 1.1,
+   "wer": 10.8,
+   "uk/wer": 10.8
+  },
+  {
+   "alpha": 0.3,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 10.9,
+   "uk/wer": 10.9
+  },
+  {
+   "alpha": 0.3,
+   "beta": 1.5,
+   "seconds": 1.1,
+   "wer": 11.16,
+   "uk/wer": 11.16
+  },
+  {
+   "alpha": 0.4,
+   "beta": -1.0,
+   "seconds": 1.0,
+   "wer": 11.33,
+   "uk/wer": 11.33
+  },
+  {
+   "alpha": 0.4,
+   "beta": 0.0,
+   "seconds": 1.1,
+   "wer": 11.0,
+   "uk/wer": 11.0
+  },
+  {
+   "alpha": 0.4,
+   "beta": 0.5,
+   "seconds": 1.1,
+   "wer": 10.89,
+   "uk/wer": 10.89
+  },
+  {
+   "alpha": 0.4,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 10.85,
+   "uk/wer": 10.85
+  },
+  {
+   "alpha": 0.4,
+   "beta": 1.5,
+   "seconds": 1.0,
+   "wer": 10.87,
+   "uk/wer": 10.87
+  },
+  {
+   "alpha": 0.5,
+   "beta": -1.0,
+   "seconds": 1.0,
+   "wer": 12.18,
+   "uk/wer": 12.18
+  },
+  {
+   "alpha": 0.5,
+   "beta": 0.0,
+   "seconds": 1.1,
+   "wer": 11.4,
+   "uk/wer": 11.4
+  },
+  {
+   "alpha": 0.5,
+   "beta": 0.5,
+   "seconds": 1.0,
+   "wer": 11.19,
+   "uk/wer": 11.19
+  },
+  {
+   "alpha": 0.5,
+   "beta": 1.0,
+   "seconds": 1.0,
+   "wer": 11.16,
+   "uk/wer": 11.16
+  },
+  {
+   "alpha": 0.5,
+   "beta": 1.5,
+   "seconds": 1.0,
+   "wer": 11.0,
+   "uk/wer": 11.0
+  },
+  {
+   "alpha": 0.6,
+   "beta": -1.0,
+   "seconds": 1.0,
+   "wer": 13.19,
+   "uk/wer": 13.19
+  },
+  {
+   "alpha": 0.6,
+   "beta": 0.0,
+   "seconds": 1.1,
+   "wer": 12.32,
+   "uk/wer": 12.32
+  },
+  {
+   "alpha": 0.6,
+   "beta": 0.5,
+   "seconds": 1.0,
+   "wer": 11.91,
+   "uk/wer": 11.91
+  },
+  {
+   "alpha": 0.6,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 11.4,
+   "uk/wer": 11.4
+  },
+  {
+   "alpha": 0.6,
+   "beta": 1.5,
+   "seconds": 1.1,
+   "wer": 11.3,
+   "uk/wer": 11.3
+  }
+ ],
+ "best": {
+  "alpha": 0.3,
+  "beta": -1.0,
+  "seconds": 1.1,
+  "wer": 10.68,
+  "uk/wer": 10.68
+ },
+ "lm_fleurs-dev": {
+  "wer": 10.68,
+  "uk/wer": 10.68
+ },
+ "lm_fleurs-test": {
+  "wer": 10.63,
+  "uk/wer": 10.63
+ }
+}

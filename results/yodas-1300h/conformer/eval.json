@@ -1,0 +1,82 @@
+{
+ "run": "conformer",
+ "ckpt": "best.pt",
+ "step": 83460,
+ "params": 103133452,
+ "weights_mb_fp32": 412.533808,
+ "splits": {
+  "fleurs-test": {
+   "wer": 24.177729118197163,
+   "wer_cased": 31.44094794985217,
+   "errors": 10600,
+   "words": 43842,
+   "en/wer": 34.0153452685422,
+   "en/words": 14467,
+   "ru/wer": 21.99629089945688,
+   "ru/words": 15098,
+   "uk/wer": 16.516074805631437,
+   "uk/words": 14277,
+   "lid_acc": 99.95395948434623,
+   "spurious_switch_rate": 0.04604051565377532,
+   "nll_per_token": 0.6293272399730172,
+   "utts": 2172,
+   "peak_gib": 3.2787041664123535
+  },
+  "fleurs-dev": {
+   "wer": 25.269495969699914,
+   "wer_cased": 31.32453567937439,
+   "errors": 5204,
+   "words": 20594,
+   "en/wer": 34.60745055211746,
+   "en/words": 8241,
+   "ru/wer": 20.904476234425474,
+   "ru/words": 6501,
+   "uk/wer": 16.96855775803144,
+   "uk/words": 5852,
+   "lid_acc": 100.0,
+   "spurious_switch_rate": 0.0,
+   "nll_per_token": 0.6455430234123666,
+   "utts": 1075,
+   "peak_gib": 3.273667335510254
+  },
+  "test": {
+   "wer": 21.607995359835808,
+   "wer_cased": 30.5513290969301,
+   "errors": 4843,
+   "words": 22413,
+   "en/wer": 22.779196344577343,
+   "en/words": 14882,
+   "ru/wer": 25.410089755493654,
+   "ru/words": 3231,
+   "uk/wer": 14.69767441860465,
+   "uk/words": 4300,
+   "lid_acc": 99.002849002849,
+   "spurious_switch_rate": 0.14245014245014245,
+   "nll_per_token": 0.6382506735917266,
+   "utts": 1404,
+   "peak_gib": 3.274336338043213
+  },
+  "test-cs": {
+   "wer": 22.063088386204434,
+   "wer_cased": 30.97646111160834,
+   "errors": 4945,
+   "words": 22413,
+   "en/wer": 22.942779291553133,
+   "en/words": 3670,
+   "mixed/wer": 21.890839246652085,
+   "mixed/words": 18743,
+   "lid_acc": 98.5576923076923,
+   "spurious_switch_rate": 0.0,
+   "cs_tag_seq_acc": 96.34146341463415,
+   "nll_per_token": 0.6505351518130392,
+   "utts": 700,
+   "peak_gib": 3.2798681259155273
+  }
+ },
+ "single_stream": {
+  "rtf": 0.000910525111927736,
+  "latency_ms_p50": 10.680023580789566,
+  "latency_ms_p95": 11.933480389416218,
+  "n": 200
+ }
+}

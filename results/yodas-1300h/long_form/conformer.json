@@ -1,0 +1,121 @@
+{
+ "runs/yodas_xl_conmamba/conformer:last.pt": {
+  "step": 83460,
+  "yodas@0": {
+   "wer": 21.612457056172758,
+   "words": 22413,
+   "segments": 1404,
+   "mean_seconds": 6.004855911680911,
+   "max_seconds": 15.07,
+   "seconds": 3.339928011992015,
+   "peak_gib": 3.275517463684082,
+   "uk/wer": 14.720930232558139,
+   "uk/words": 4300
+  },
+  "yodas@30": {
+   "wer": 21.536608218444652,
+   "words": 22413,
+   "segments": 247,
+   "mean_seconds": 34.13286518218624,
+   "max_seconds": 61.379,
+   "seconds": 4.384749107994139,
+   "peak_gib": 3.3009495735168457,
+   "uk/wer": 15.395348837209303,
+   "uk/words": 4300
+  },
+  "yodas@60": {
+   "wer": 21.43845089903181,
+   "words": 22413,
+   "segments": 138,
+   "mean_seconds": 61.09288188405797,
+   "max_seconds": 113.738,
+   "seconds": 6.118196866009384,
+   "peak_gib": 5.113427639007568,
+   "uk/wer": 15.581395348837209,
+   "uk/words": 4300
+  },
+  "yodas@120": {
+   "wer": 21.367063757640654,
+   "words": 22413,
+   "segments": 77,
+   "mean_seconds": 109.49113896103896,
+   "max_seconds": 238.2099,
+   "seconds": 10.13528916600626,
+   "peak_gib": 9.153092861175537,
+   "uk/wer": 15.86046511627907,
+   "uk/words": 4300
+  },
+  "yodas@240": {
+   "wer": 21.465221077053496,
+   "words": 22413,
+   "segments": 49,
+   "mean_seconds": 172.05750408163266,
+   "max_seconds": 422.0929,
+   "seconds": 18.321096814004704,
+   "peak_gib": 20.82021999359131,
+   "uk/wer": 15.651162790697674,
+   "uk/words": 4300
+  },
+  "yodas@480": {
+   "error": "OOM",
+   "peak_gib": 6.0338826179504395
+  },
+  "yodas@960": {
+   "error": "OOM",
+   "peak_gib": 9.439238548278809
+  },
+  "fleurs-uk@0": {
+   "wer": 16.502066260418857,
+   "words": 14277,
+   "segments": 750,
+   "mean_seconds": 10.86016,
+   "max_seconds": 28.92,
+   "seconds": 2.97537384100724,
+   "peak_gib": 3.2762532234191895
+  },
+  "fleurs-uk@30": {
+   "wer": 15.969741542340827,
+   "words": 14277,
+   "segments": 227,
+   "mean_seconds": 35.8815859030837,
+   "max_seconds": 52.8,
+   "seconds": 4.095236836990807,
+   "peak_gib": 3.2630395889282227
+  },
+  "fleurs-uk@60": {
+   "wer": 16.095818449254043,
+   "words": 14277,
+   "segments": 123,
+   "mean_seconds": 66.22048780487805,
+   "max_seconds": 85.25999999999999,
+   "seconds": 5.6081976179848425,
+   "peak_gib": 4.017632961273193
+  },
+  "fleurs-uk@120": {
+   "wer": 15.836660362821322,
+   "words": 14277,
+   "segments": 64,
+   "mean_seconds": 127.2675,
+   "max_seconds": 175.56,
+   "seconds": 8.566338684991933,
+   "peak_gib": 7.686484336853027
+  },
+  "fleurs-uk@240": {
+   "wer": 15.89269454367164,
+   "words": 14277,
+   "segments": 33,
+   "mean_seconds": 246.82181818181817,
+   "max_seconds": 258.54,
+   "seconds": 14.8787380400463,
+   "peak_gib": 8.250688552856445
+  },
+  "fleurs-uk@480": {
+   "error": "OOM",
+   "peak_gib": 7.247718334197998
+  },
+  "fleurs-uk@960": {
+   "error": "OOM",
+   "peak_gib": 11.963104248046875
+  }
+ }
+}

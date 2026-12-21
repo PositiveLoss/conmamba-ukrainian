@@ -47,7 +47,8 @@ def load(run: Path, ckpt: str, scan: str):
     for m in model.modules():
         if isinstance(m, Mamba2Reference):
             m.scan = scan
-            m.local_attn.backend = "offset"
+            if hasattr(m, "local_attn"):
+                m.local_attn.backend = "offset"
     return model.eval(), cfg, tok, ck["step"]
 
 

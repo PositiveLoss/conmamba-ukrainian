@@ -1,0 +1,38 @@
+# Conformer baseline for configs/yodas_xl_conmamba_tags.yaml: the same 6 x 768 blocks with relative self-attention
+# (12 heads) in place of the Attentive Mamba mixer, 103.1M parameters; data, tokenizer, tags and recipe unchanged.
+model:
+  architecture: conformer
+  conformer_mixer: attention
+  n_heads: 12
+  d_model: 768
+  n_layers: 6
+  ffn_mult: 4
+  conv_kernel: 31
+  conv_norm: layernorm
+  norm: layernorm
+  dropout: 0.1
+audio:
+  feature_type: log_mel
+  n_mels: 80
+  subsampling: conv2d_4x
+data:
+  root: data/yodas-xl
+  train: [train]
+  valid: [fleurs-dev, dev]
+  valid_codeswitch: dev
+  tokenizer: pretrained
+  tokenizer_model: data/w2v-bert-v6/tokenizer.model
+  languages: [uk, ru, en]
+  min_seconds: 0.5
+  max_seconds: 30.0
+  codeswitch_prob: 0.1
+  codeswitch_max_seconds: 30.0
+  num_workers: 8
+train:
+  epochs: 20
+  batch_seconds: 600
+  lr: 4.0e-4
+  warmup_steps: 2000
+  valid_every_epochs: 1
+  save_every: 1000
+  select_metric: fleurs-dev/uk/wer
