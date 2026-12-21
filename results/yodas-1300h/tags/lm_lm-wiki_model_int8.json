@@ -1,210 +1,210 @@
 {
  "run": "tags",
- "ckpt": "best.pt",
- "onnx": "runs/yodas_xl_conmamba/tags/onnx/model.int8.onnx",
+ "ckpt": "last.pt",
+ "onnx": "onnx/model.int8.onnx",
  "lm": "lm-wiki",
  "beam": 64,
- "step": 66768,
+ "step": 83460,
  "greedy": {
   "fleurs-dev": {
-   "wer": 17.29,
-   "uk/wer": 17.29
+   "wer": 17.38,
+   "uk/wer": 17.38
   },
   "fleurs-test": {
-   "wer": 17.52,
-   "uk/wer": 17.52
+   "wer": 16.85,
+   "uk/wer": 16.85
   }
  },
  "trials": [
   {
    "alpha": 0.2,
    "beta": -1.0,
+   "seconds": 3.1,
+   "wer": 11.33,
+   "uk/wer": 11.33
+  },
+  {
+   "alpha": 0.2,
+   "beta": 0.0,
    "seconds": 1.1,
-   "wer": 11.77,
-   "uk/wer": 11.77
-  },
-  {
-   "alpha": 0.2,
-   "beta": 0.0,
-   "seconds": 1.8,
-   "wer": 12.03,
-   "uk/wer": 12.03
-  },
-  {
-   "alpha": 0.2,
-   "beta": 0.5,
-   "seconds": 2.3,
-   "wer": 12.3,
-   "uk/wer": 12.3
-  },
-  {
-   "alpha": 0.2,
-   "beta": 1.0,
-   "seconds": 1.3,
-   "wer": 12.75,
-   "uk/wer": 12.75
-  },
-  {
-   "alpha": 0.2,
-   "beta": 1.5,
-   "seconds": 1.0,
-   "wer": 13.06,
-   "uk/wer": 13.06
-  },
-  {
-   "alpha": 0.3,
-   "beta": -1.0,
-   "seconds": 1.0,
-   "wer": 11.74,
-   "uk/wer": 11.74
-  },
-  {
-   "alpha": 0.3,
-   "beta": 0.0,
-   "seconds": 1.0,
-   "wer": 11.71,
-   "uk/wer": 11.71
-  },
-  {
-   "alpha": 0.3,
-   "beta": 0.5,
-   "seconds": 1.0,
-   "wer": 11.74,
-   "uk/wer": 11.74
-  },
-  {
-   "alpha": 0.3,
-   "beta": 1.0,
-   "seconds": 1.0,
-   "wer": 12.12,
-   "uk/wer": 12.12
-  },
-  {
-   "alpha": 0.3,
-   "beta": 1.5,
-   "seconds": 1.1,
-   "wer": 12.32,
-   "uk/wer": 12.32
-  },
-  {
-   "alpha": 0.4,
-   "beta": -1.0,
-   "seconds": 1.0,
-   "wer": 12.22,
-   "uk/wer": 12.22
-  },
-  {
-   "alpha": 0.4,
-   "beta": 0.0,
-   "seconds": 1.0,
-   "wer": 11.86,
-   "uk/wer": 11.86
-  },
-  {
-   "alpha": 0.4,
-   "beta": 0.5,
-   "seconds": 1.0,
-   "wer": 11.76,
-   "uk/wer": 11.76
-  },
-  {
-   "alpha": 0.4,
-   "beta": 1.0,
-   "seconds": 1.0,
    "wer": 11.65,
    "uk/wer": 11.65
   },
   {
+   "alpha": 0.2,
+   "beta": 0.5,
+   "seconds": 1.1,
+   "wer": 12.0,
+   "uk/wer": 12.0
+  },
+  {
+   "alpha": 0.2,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 12.24,
+   "uk/wer": 12.24
+  },
+  {
+   "alpha": 0.2,
+   "beta": 1.5,
+   "seconds": 1.1,
+   "wer": 12.58,
+   "uk/wer": 12.58
+  },
+  {
+   "alpha": 0.3,
+   "beta": -1.0,
+   "seconds": 1.0,
+   "wer": 11.12,
+   "uk/wer": 11.12
+  },
+  {
+   "alpha": 0.3,
+   "beta": 0.0,
+   "seconds": 1.0,
+   "wer": 11.19,
+   "uk/wer": 11.19
+  },
+  {
+   "alpha": 0.3,
+   "beta": 0.5,
+   "seconds": 1.0,
+   "wer": 11.24,
+   "uk/wer": 11.24
+  },
+  {
+   "alpha": 0.3,
+   "beta": 1.0,
+   "seconds": 1.7,
+   "wer": 11.5,
+   "uk/wer": 11.5
+  },
+  {
+   "alpha": 0.3,
+   "beta": 1.5,
+   "seconds": 1.4,
+   "wer": 11.84,
+   "uk/wer": 11.84
+  },
+  {
+   "alpha": 0.4,
+   "beta": -1.0,
+   "seconds": 1.1,
+   "wer": 11.59,
+   "uk/wer": 11.59
+  },
+  {
+   "alpha": 0.4,
+   "beta": 0.0,
+   "seconds": 1.0,
+   "wer": 11.09,
+   "uk/wer": 11.09
+  },
+  {
+   "alpha": 0.4,
+   "beta": 0.5,
+   "seconds": 1.0,
+   "wer": 11.09,
+   "uk/wer": 11.09
+  },
+  {
+   "alpha": 0.4,
+   "beta": 1.0,
+   "seconds": 1.1,
+   "wer": 11.3,
+   "uk/wer": 11.3
+  },
+  {
    "alpha": 0.4,
    "beta": 1.5,
-   "seconds": 0.9,
-   "wer": 12.01,
-   "uk/wer": 12.01
+   "seconds": 1.0,
+   "wer": 11.48,
+   "uk/wer": 11.48
   },
   {
    "alpha": 0.5,
    "beta": -1.0,
    "seconds": 1.0,
-   "wer": 12.82,
-   "uk/wer": 12.82
+   "wer": 11.96,
+   "uk/wer": 11.96
   },
   {
    "alpha": 0.5,
    "beta": 0.0,
-   "seconds": 0.9,
-   "wer": 12.29,
-   "uk/wer": 12.29
+   "seconds": 1.1,
+   "wer": 11.53,
+   "uk/wer": 11.53
   },
   {
    "alpha": 0.5,
    "beta": 0.5,
-   "seconds": 0.9,
-   "wer": 12.1,
-   "uk/wer": 12.1
+   "seconds": 1.1,
+   "wer": 11.41,
+   "uk/wer": 11.41
   },
   {
    "alpha": 0.5,
    "beta": 1.0,
-   "seconds": 0.9,
-   "wer": 12.0,
-   "uk/wer": 12.0
+   "seconds": 1.0,
+   "wer": 11.26,
+   "uk/wer": 11.26
   },
   {
    "alpha": 0.5,
    "beta": 1.5,
-   "seconds": 0.9,
+   "seconds": 1.0,
+   "wer": 11.3,
+   "uk/wer": 11.3
+  },
+  {
+   "alpha": 0.6,
+   "beta": -1.0,
+   "seconds": 1.0,
+   "wer": 12.58,
+   "uk/wer": 12.58
+  },
+  {
+   "alpha": 0.6,
+   "beta": 0.0,
+   "seconds": 1.0,
    "wer": 11.93,
    "uk/wer": 11.93
   },
   {
    "alpha": 0.6,
-   "beta": -1.0,
-   "seconds": 1.0,
-   "wer": 13.69,
-   "uk/wer": 13.69
-  },
-  {
-   "alpha": 0.6,
-   "beta": 0.0,
-   "seconds": 1.0,
-   "wer": 12.82,
-   "uk/wer": 12.82
-  },
-  {
-   "alpha": 0.6,
    "beta": 0.5,
    "seconds": 1.0,
-   "wer": 12.44,
-   "uk/wer": 12.44
+   "wer": 11.69,
+   "uk/wer": 11.69
   },
   {
    "alpha": 0.6,
    "beta": 1.0,
-   "seconds": 0.9,
-   "wer": 12.32,
-   "uk/wer": 12.32
+   "seconds": 1.0,
+   "wer": 11.53,
+   "uk/wer": 11.53
   },
   {
    "alpha": 0.6,
    "beta": 1.5,
    "seconds": 1.0,
-   "wer": 12.3,
-   "uk/wer": 12.3
+   "wer": 11.43,
+   "uk/wer": 11.43
   }
  ],
  "best": {
   "alpha": 0.4,
-  "beta": 1.0,
+  "beta": 0.0,
   "seconds": 1.0,
-  "wer": 11.65,
-  "uk/wer": 11.65
+  "wer": 11.09,
+  "uk/wer": 11.09
  },
  "lm_fleurs-dev": {
-  "wer": 11.65,
-  "uk/wer": 11.65
+  "wer": 11.09,
+  "uk/wer": 11.09
  },
  "lm_fleurs-test": {
-  "wer": 11.16,
-  "uk/wer": 11.16
+  "wer": 10.92,
+  "uk/wer": 10.92
  }
 }

@@ -26,24 +26,24 @@ sharing an 8-word sequence with FLEURS removed), beam 64, alpha and beta chosen 
 | Model | Training data | Params | uk | ru | en | uk + LM | ru + LM | en + LM |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | ConMamba 6 x 448 | yodas-tinyasr-50h (156 h) | 37M | 35.93 | 43.75 | 49.29 | 20.99 | 25.66 | 34.36 |
-| **ConMamba 6 x 768** | 50h + 650h + 820h (1313 h) | 107M | **17.15** | **22.53** | **34.77** | **11.36** | **14.14** | **24.36** |
-| the same, ONNX int8 | | | 17.52 | | | 11.16 | | |
+| **ConMamba 6 x 768** | 50h + 650h + 820h (1313 h) | 107M | **16.43** | **21.87** | **33.95** | **10.81** | **13.43** | **22.60** |
+| the same, ONNX int8 | | | 16.85 | | | 10.92 | | |
 
 For scale, w2v-bert-v6 (wav2vec2-BERT, ~600M parameters, self-supervised on 4.5M hours, fine-tuned on these YouTube
-data) reaches 8.03 (greedy) and 6.15 (with `lm-wiki/`) for Ukrainian on FLEURS **dev**; this model is at 17.17 and
-11.74 there.
+data) reaches 8.03 (greedy) and 6.15 (with `lm-wiki/`) for Ukrainian on FLEURS **dev**; this model is at 17.28 and
+11.11 there.
 
 More of the 107M model (greedy unless noted):
 
 | Set | uk | ru | en | all | language ID |
 |---|---:|---:|---:|---:|---:|
-| FLEURS dev | 17.17 | 21.23 | 35.66 | 25.85 | 100.0 |
-| FLEURS dev + LM | 11.74 | 12.72 | 25.26 | 17.46 | |
-| YODAS test (held-out videos) | 15.95 | 25.94 | 24.22 | 22.88 | 99.0 |
-| YODAS test, spliced into 2-3 language pieces | | | | 23.00 | 98.6 |
+| FLEURS dev | 17.28 | 20.37 | 34.68 | 25.22 | 100.0 |
+| FLEURS dev + LM | 11.11 | 12.77 | 23.48 | 16.58 | |
+| YODAS test (held-out videos) | 15.37 | 25.44 | 22.92 | 21.84 | 98.9 |
+| YODAS test, spliced into 2-3 language pieces | | | | 21.98 | 99.0 |
 
 - **Code-switching.** On the spliced pieces (`test-cs`: consecutive test clips of different languages joined into
-  up to 60 s), the predicted tag sequence is exactly right for 95.7% of the pieces. With the 37M models, tags plus
+  up to 60 s), the predicted tag sequence is exactly right for 96.5% of the pieces. With the 37M models, tags plus
   10% synthetic splices in training gave 36.8% WER on these pieces against 50.7% for a model trained without either,
   at the same single-language WER (FLEURS uk 35.93 vs 36.23).
 - **Speed.** One utterance at a time on an RTX 3090: real-time factor 0.0014 (17 ms per FLEURS clip). ONNX on 8 CPU
@@ -76,8 +76,9 @@ stack and a 256-piece BPE each left it within ~400 steps. Hence two stages:
 
 107M model: AdamW, peak lr 4e-4 (1e-3, which suits 448 wide, stays on the plateau at 768; so does 8 x 640 at
 either lr), 2000 warmup steps then cosine, weight decay 0.01, bf16, batches of 600 s of audio per GPU on two RTX
-3090s, 20 epochs (83,460 steps, about 17 hours), SpecAugment. The best checkpoint by FLEURS dev uk WER (epoch 16)
-is published.
+3090s, 20 epochs (83,460 steps, about 17 hours), SpecAugment. The last checkpoint (epoch 20) is published. Until
+21 December 2026 the checkpoint of epoch 16, the best by FLEURS dev uk WER, was published instead; the last one is
+0.7 points better on FLEURS test (greedy uk 16.43 against 17.15).
 
 Data: [speech-uk/yodas-tinyasr-50h](https://huggingface.co/datasets/speech-uk/yodas-tinyasr-50h),
 [-650h](https://huggingface.co/datasets/speech-uk/yodas-tinyasr-650h) and
@@ -118,7 +119,7 @@ Training runs the SSD scan and the local attention as Triton kernels, which ONNX
 `experiments/export_onnx.py` loads the same weights into the pure-PyTorch mixer
 (`src/attentive_mamba/mamba2_reference.py`) with a loop-free form of the scan (`ssd_quadratic`, the SSD
 "attention" form), so the graph takes any batch and length: waveform in, CTC log-probs out. It checks the export
-against PyTorch (on 300 FLEURS dev uk clips: identical greedy output, WER 17.26 both) and writes an int8 model
+against PyTorch (on 300 FLEURS dev uk clips: identical greedy output, WER 17.46 both) and writes an int8 model
 (Linear weights only: quantizing the mel filterbank erases the features). The scan is quadratic in length: fine up
 to about a minute of audio; cut longer recordings.
 

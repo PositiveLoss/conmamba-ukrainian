@@ -1,43 +1,43 @@
 {
-  "run": "runs/yodas_xl_conmamba/tags",
-  "ckpt": "best.pt",
-  "step": 66768,
-  "opset": 18,
-  "vocab_size": 1804,
-  "blank": 0,
-  "language_tags": {
-    "uk": 1801,
-    "ru": 1802,
-    "en": 1803
+ "run": "runs/yodas_xl_conmamba/tags",
+ "ckpt": "last.pt",
+ "step": 83460,
+ "opset": 18,
+ "vocab_size": 1804,
+ "blank": 0,
+ "language_tags": {
+  "uk": 1801,
+  "ru": 1802,
+  "en": 1803
+ },
+ "frame_ms": 40,
+ "check": {
+  "split": "fleurs-dev uk",
+  "clips": 300,
+  "audio_seconds": 3126.7,
+  "cpu_threads": 8,
+  "max_abs_logprob_diff_quadratic_vs_recurrent_scan": 1.8596649169921875e-05,
+  "torch": {
+   "wer": 17.46,
+   "rtf_cpu": 0.0582
   },
-  "frame_ms": 40,
-  "check": {
-    "split": "fleurs-dev uk",
-    "clips": 300,
-    "audio_seconds": 3126.7,
-    "cpu_threads": 8,
-    "max_abs_logprob_diff_quadratic_vs_recurrent_scan": 4.1961669921875e-05,
-    "torch": {
-      "wer": 17.26,
-      "rtf_cpu": 0.0326
-    },
-    "onnx": {
-      "size_mb": 438.0,
-      "wer": 17.26,
-      "greedy_hyps_identical_to_torch": 300,
-      "max_abs_logprob_diff_vs_torch": 0.004039764404296875,
-      "mean_abs_logprob_diff_vs_torch": 5.685225351044207e-06,
-      "max_abs_logprob_diff_padded_batch": 3.4332275390625e-05,
-      "rtf_cpu": 0.0413
-    },
-    "onnx_int8": {
-      "size_mb": 125.4,
-      "wer": 17.44,
-      "greedy_hyps_identical_to_torch": 123,
-      "max_abs_logprob_diff_vs_torch": 17.432714462280273,
-      "mean_abs_logprob_diff_vs_torch": 0.36778542359670013,
-      "max_abs_logprob_diff_padded_batch": 8.055909156799316,
-      "rtf_cpu": 0.0391
-    }
+  "onnx": {
+   "size_mb": 438.0,
+   "wer": 17.46,
+   "greedy_hyps_identical_to_torch": 300,
+   "max_abs_logprob_diff_vs_torch": 0.0047702789306640625,
+   "mean_abs_logprob_diff_vs_torch": 5.925695033965895e-06,
+   "max_abs_logprob_diff_padded_batch": 0.0001983642578125,
+   "rtf_cpu": 0.0772
+  },
+  "onnx_int8": {
+   "size_mb": 125.4,
+   "wer": 17.59,
+   "greedy_hyps_identical_to_torch": 128,
+   "max_abs_logprob_diff_vs_torch": 16.976829528808594,
+   "mean_abs_logprob_diff_vs_torch": 0.3798378199338912,
+   "max_abs_logprob_diff_padded_batch": 5.933489799499512,
+   "rtf_cpu": 0.0701
   }
+ }
 }
