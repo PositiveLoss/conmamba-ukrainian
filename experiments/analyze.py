@@ -2,11 +2,16 @@
 """Statistics and error analysis of the published runs, for the paper: bootstrap confidence intervals, error types,
 WER by length, language identification and code-switching.
 
-Usage: analyze.py OUT.json [--w2v DIR]   (run from the directory that holds runs/)
+Usage: analyze.py OUT.json [--w2v DIR] [--xl RUN]   (run from the directory that holds runs/)
 
 Inputs: greedy hypotheses with language segments (experiments/dump_hyps.py, RUN/hyps/*.jsonl), beam-search
 hypotheses (experiments/lm_eval.py, RUN/lm_*_hyp_*.jsonl), and optionally w2v-bert-v6 hypotheses on FLEURS test
 (DIR/hyps.jsonl, DIR/lm_hyps.jsonl). All scores use normalize_for_wer, as in training and evaluation.
+
+The 1313 h comparison (key "xl_controls") pairs the encoders trained with the same recipe: Conformer, the plain
+Mamba2 mixer, Attentive ConMamba without tags and the 37M model on 1313 h, each at its last checkpoint (epoch 20).
+Its inputs are the hypotheses of evaluate.py (RUN/hyp_*.jsonl, or RUN/eval_last/ when the best checkpoint by FLEURS
+dev was an earlier one) and of lm_eval.py, as listed in CONTROLS.
 """
 
 from __future__ import annotations
@@ -28,6 +33,24 @@ XL, TAGS, NOTAGS = (
     Path("runs/yodas_conmamba/notags"),
 )
 TRAIN = Path.home() / "data/yodas-xl"
+# 1313 h encoders at their last checkpoint: (directory of greedy hyp_*.jsonl, lm-wiki hypotheses on FLEURS test).
+# "attentive" is the --xl run (its greedy hypotheses are those of evaluate.py, its LM ones in the run directory).
+R = Path("runs/yodas_xl_conmamba")
+CONTROLS = {
+    "conformer": (R / "conformer", R / "conformer/lm_lm-wiki_model_hyp_fleurs-test.jsonl"),
+    "mamba2": (R / "mamba2", R / "mamba2/lm_lm-wiki_model_hyp_fleurs-test.jsonl"),
+    "notags": (R / "notags/eval_last", R / "notags/lm_lm-wiki_last_hyp_fleurs-test.jsonl"),
+    "37M 1313h": (R / "small/eval_last", R / "small/lm_lm-wiki_last_hyp_fleurs-test.jsonl"),
+}
+# (a, b): a - b, negative when a is better.
+CONTROL_PAIRS = [
+    ("conformer", "attentive"),
+    ("mamba2", "attentive"),
+    ("mamba2", "conformer"),
+    ("notags", "attentive"),
+    ("37M 1313h", "37M 156h"),  # data, size fixed
+    ("attentive", "37M 1313h"),  # size, data fixed
+]
 BOOT, SEED = 2000, 0
 
 
@@ -235,19 +258,54 @@ def codeswitch(rows: dict[str, dict]) -> dict:
     )
 
 
+def controls(xl: Path) -> dict:
+    """Paired bootstrap of the 1313 h encoders (CONTROL_PAIRS): greedy on FLEURS test uk/ru/en, YODAS test uk and the
+    spliced pieces of test-cs; with lm-wiki on FLEURS test uk/ru/en."""
+    greedy_dirs = {"attentive": xl, "37M 156h": TAGS} | {k: d for k, (d, _) in CONTROLS.items()}
+    lm_files = {
+        "attentive": xl / "lm_lm-wiki_hyp_fleurs-test.jsonl",
+        "37M 156h": TAGS / "lm_lm-wiki_hyp_fleurs-test.jsonl",
+    }
+    lm_files |= {k: f for k, (_, f) in CONTROLS.items()}
+
+    def greedy(name: str, split: str) -> dict[str, dict]:
+        d = greedy_dirs[name]
+        f = d / f"hyp_{split}.jsonl"
+        return read(f if f.exists() else d / f"hyps/{split}.jsonl")
+
+    def compare(rows: dict[str, dict[str, dict]], lang: str) -> dict:
+        ids = sorted(i for i, r in rows["attentive"].items() if r["language"] == lang)
+        pairs = [(a, b) for a, b in CONTROL_PAIRS if a in rows and b in rows]
+        return dict(utterances=len(ids)) | bootstrap({n: per_utt(r, ids) for n, r in rows.items()}, pairs)
+
+    out: dict = {"greedy": {}, "lm-wiki": {}}
+    for split, langs in (("fleurs-test", ("uk", "ru", "en")), ("test", ("uk",)), ("test-cs", ("mixed",))):
+        rows = {n: greedy(n, split) for n in greedy_dirs}
+        if split == "test":  # the 156 h model was tested on the held-out videos of the 50h set only
+            rows.pop("37M 156h")
+        for lang in langs:
+            out["greedy"][f"{split}/{lang}"] = compare(rows, lang)
+    rows = {n: read(f) for n, f in lm_files.items()}
+    for lang in ("uk", "ru", "en"):
+        out["lm-wiki"][f"fleurs-test/{lang}"] = compare(rows, lang)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--w2v", type=Path, default=None)
+    ap.add_argument("--xl", type=Path, default=XL, help="107M run: hyps/ (dump_hyps.py) and lm_*_hyp_*.jsonl")
     a = ap.parse_args()
+    xl_run = a.xl
     res: dict = {}
 
     # FLEURS test, per language: bootstrap of every system on the same utterances.
-    xl = read(XL / "hyps/fleurs-test.jsonl")
+    xl = read(xl_run / "hyps/fleurs-test.jsonl")
     systems_rows = {
         "107M greedy": xl,
-        "107M lm-wiki": read(XL / "lm_lm-wiki_hyp_fleurs-test.jsonl"),
-        "107M lm (YouTube)": read(XL / "lm_lm_hyp_fleurs-test.jsonl"),
+        "107M lm-wiki": read(xl_run / "lm_lm-wiki_hyp_fleurs-test.jsonl"),
+        "107M lm (YouTube)": read(xl_run / "lm_lm_hyp_fleurs-test.jsonl"),
         "37M greedy": read(TAGS / "hyps/fleurs-test.jsonl"),
         "37M lm-wiki": read(TAGS / "lm_lm-wiki_hyp_fleurs-test.jsonl"),
         "37M no tags greedy": read(NOTAGS / "hyps/fleurs-test.jsonl"),
@@ -257,7 +315,7 @@ def main():
         systems_rows["w2v-bert-v6 int8 greedy"] = read(a.w2v / "hyps.jsonl")
         if (a.w2v / "lm_hyps.jsonl").exists():
             systems_rows["w2v-bert-v6 int8 lm-wiki"] = read(a.w2v / "lm_hyps.jsonl")
-    int8 = read(XL / "lm_lm-wiki_model_int8_hyp_fleurs-test.jsonl")
+    int8 = read(xl_run / "lm_lm-wiki_model_int8_hyp_fleurs-test.jsonl")
     res["fleurs_test"] = {}
     for lang in ("uk", "ru", "en"):
         ids = sorted(i for i, r in xl.items() if r["language"] == lang)
@@ -283,7 +341,7 @@ def main():
         )
 
     # Spliced code-switched pieces: tags against no tags.
-    cs = {m: read(p / "hyps/test-cs.jsonl") for m, p in [("107M", XL), ("37M", TAGS), ("37M no tags", NOTAGS)]}
+    cs = {m: read(p / "hyps/test-cs.jsonl") for m, p in [("107M", xl_run), ("37M", TAGS), ("37M no tags", NOTAGS)]}
     ids = sorted(i for i, r in cs["107M"].items() if r["language"] == "mixed")  # pieces of 2-3 languages
     res["test_cs"] = dict(pieces=len(ids)) | bootstrap(
         {m: per_utt(r, ids) for m, r in cs.items()}, [("37M", "37M no tags"), ("107M", "37M")]
@@ -291,7 +349,7 @@ def main():
     res["codeswitch"] = {m: codeswitch(cs[m]) for m in ("107M", "37M")}
 
     # Language identification on single-language clips.
-    res["lid"] = {split: lid(read(XL / f"hyps/{split}.jsonl")) for split in ("fleurs-test", "test")}
+    res["lid"] = {split: lid(read(xl_run / f"hyps/{split}.jsonl")) for split in ("fleurs-test", "test")}
 
     # Error types of the 107M model on FLEURS test uk, greedy and with lm-wiki.
     uk_vocab = vocab(TRAIN / "train-uk.jsonl")
@@ -301,11 +359,18 @@ def main():
         "lm-wiki": error_analysis(systems_rows["107M lm-wiki"], uk_ids, uk_vocab),
     }
     res["train_vocab_uk"] = len(uk_vocab)
-    res["unk_yo_ru"] = {"fleurs-test": unk_yo(xl), "test": unk_yo(read(XL / "hyps/test.jsonl"))}
-    res["letter_leaks"] = {"fleurs-test": letter_leaks(xl), "test": letter_leaks(read(XL / "hyps/test.jsonl"))}
+    res["unk_yo_ru"] = {"fleurs-test": unk_yo(xl), "test": unk_yo(read(xl_run / "hyps/test.jsonl"))}
+    res["letter_leaks"] = {"fleurs-test": letter_leaks(xl), "test": letter_leaks(read(xl_run / "hyps/test.jsonl"))}
 
     # WER by clip length, FLEURS test uk.
     res["by_length_uk"] = by_length({"107M": xl, "37M": systems_rows["37M greedy"]}, uk_ids)
+
+    # The 1313 h encoders trained with the same recipe, each at its last checkpoint.
+    res["xl_controls"] = controls(xl_run)
+    for kind, v in res["xl_controls"].items():
+        for cut, r in v.items():
+            diffs = {k: (x["diff"], [float(c) for c in x["ci95"]]) for k, x in r.items() if " - " in k}
+            print(kind, cut, diffs, flush=True)
 
     Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
 
