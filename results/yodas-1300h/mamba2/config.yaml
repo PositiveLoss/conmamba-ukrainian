@@ -38,14 +38,14 @@ audio:
   time_masks: 10
   time_ratio: 0.05
 data:
-  root: /home/yehor/data/yodas-xl
+  root: data/yodas-xl
   train:
   - train
   valid:
   - fleurs-dev
   - dev
   tokenizer: pretrained
-  tokenizer_model: /data/tokenizers/w2v-bert-v6/tokenizer.model
+  tokenizer_model: data/w2v-bert-v6/tokenizer.model
   languages:
   - uk
   - ru
